@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments and secrets
+.venv/
+.env
+
+# Tools
+.coverage
+.pytest_cache/
+.ruff_cache/
+
+# Local files and example data
+/*.jsonl
+/*.parquet
+/*.csv
+/*.png
+.DS_Store
+tmp/
