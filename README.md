@@ -23,7 +23,8 @@ graph = (
 )
 
 for row in graph.run():
-    print(f"{row['hour']:>2}:00  {row['slope']:.2f} min per km + {row['intercept']:.1f} min")
+    hour, slope, intercept = row['hour'], row['slope'], row['intercept']
+    print(f'{hour:>2}:00  {slope:.2f} min per km + {intercept:.1f} min')
 ```
 
 ```
@@ -39,7 +40,9 @@ The run needs about 40 MiB of memory. To get `trips.jsonl`, download a yellow ta
 
 ```bash
 pip install -e ".[examples]"
-python -m examples.prepare_taxi --input yellow_tripdata_2025-01.parquet --output trips.jsonl
+python -m examples.prepare_taxi \
+    --input yellow_tripdata_2025-01.parquet \
+    --output trips.jsonl
 ```
 
 More examples: `python -m examples.run_statistics --help`.
